@@ -1,0 +1,309 @@
+/* The Friday Ledger — a Black Friday deal finder.
+   Ink-black masthead, warm paper background, amber price tags. One stylesheet, no
+   fonts or images from the network: the system stack does all the type. */
+
+:root {
+  --ink: #17130f;
+  --paper: #f7f2e9;
+  --card: #fffdf8;
+  --line: #e3dac8;
+  --amber: #b45309;
+  --amber-soft: #fef3c7;
+  --green: #166534;
+  --green-soft: #dcfce7;
+  --grey: #57534e;
+  --red: #991b1b;
+  --red-soft: #fee2e2;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+a { color: var(--amber); }
+a:hover { color: var(--ink); }
+
+/* Masthead */
+
+header {
+  background: var(--ink);
+  color: #fafaf9;
+  padding: 28px 20px 20px;
+  border-bottom: 5px solid var(--amber);
+}
+
+.masthead {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.masthead .kicker {
+  margin: 0 0 4px;
+  color: #fbbf24;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.masthead h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.masthead h1 a { color: inherit; text-decoration: none; }
+
+.masthead .tagline {
+  margin: 6px 0 0;
+  color: #d6d3d1;
+  font-size: 15px;
+}
+
+#stats {
+  max-width: 1080px;
+  margin: 14px auto 0;
+  padding: 10px 14px;
+  background: #292524;
+  border-radius: 8px;
+  color: #e7e5e4;
+  font-size: 14px;
+}
+
+#stats strong { color: #fbbf24; }
+
+/* Page body */
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 8px 20px 40px;
+}
+
+main > h1 { font-size: 26px; margin: 22px 0 6px; }
+
+.lede { max-width: 70ch; color: #44403c; margin: 0 0 18px; }
+
+/* Filter bar */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: end;
+  padding: 14px;
+  margin: 0 0 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+.controls .search { flex: 1 1 240px; }
+
+.controls input,
+.controls select {
+  padding: 9px 10px;
+  border: 1px solid #d6d3d1;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font: 15px/1.3 system-ui, sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+.controls input:focus,
+.controls select:focus {
+  outline: 2px solid var(--amber);
+  outline-offset: 1px;
+}
+
+.controls .count {
+  margin: 0 0 0 auto;
+  align-self: center;
+  font-size: 14px;
+  color: var(--grey);
+}
+
+/* Deal cards */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--amber);
+  border-radius: 10px;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.card-top .store { color: var(--amber); }
+.card-top .category { color: var(--grey); }
+
+.card h2 {
+  margin: 10px 0 8px;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.card h2 a { color: var(--ink); text-decoration: none; }
+.card h2 a:hover { text-decoration: underline; }
+
+.prices { margin: 0; }
+.sale { font-size: 26px; font-weight: 800; letter-spacing: -0.01em; }
+.was { color: var(--grey); font-size: 15px; }
+.off {
+  display: inline-block;
+  padding: 2px 7px;
+  margin-left: 4px;
+  background: var(--red);
+  color: #fff;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  vertical-align: 3px;
+}
+
+.saving { margin: 2px 0 10px; font-size: 14px; color: var(--green); font-weight: 600; }
+
+.verdict {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.verdict-new-low { background: var(--green-soft); color: var(--green); }
+.verdict-strong { background: var(--amber-soft); color: var(--amber); }
+.verdict-routine { background: #e7e5e4; color: var(--grey); }
+
+.note { margin: 10px 0; font-size: 14px; color: #44403c; flex: 1; }
+
+.checked { margin: 0 0 12px; font-size: 12.5px; color: var(--grey); }
+
+.store-link {
+  display: inline-block;
+  padding: 9px 14px;
+  background: var(--ink);
+  color: #fafaf9;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.store-link:hover { background: var(--amber); color: #fff; }
+.store-link.big { font-size: 16px; padding: 12px 18px; }
+
+.empty {
+  padding: 28px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-align: center;
+  color: var(--grey);
+}
+
+/* Deal detail page */
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 20px;
+  max-width: 640px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.facts dt { font-weight: 700; color: var(--grey); }
+.facts dd { margin: 0; }
+.verdict-why { color: var(--grey); font-size: 14px; }
+
+.compare { margin-top: 28px; }
+.compare h2 { font-size: 20px; }
+
+.compare table {
+  width: 100%;
+  max-width: 640px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.compare th,
+.compare td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.compare th { color: var(--grey); font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
+.compare tr.here td { background: var(--amber-soft); font-weight: 700; }
+.compare-note { font-size: 13px; color: var(--grey); }
+
+/* Footer */
+
+footer {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px 36px;
+  color: var(--grey);
+  font-size: 13px;
+}
+
+footer p { margin: 6px 0; }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .masthead h1 { font-size: 27px; }
+  .grid { grid-template-columns: 1fr; }
+  /* Keep the filter bar short on a phone: the search spans the width, the four
+     selects sit two by two, so a deal card is already visible in the first screen. */
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+  .controls .search { grid-column: 1 / -1; }
+  .controls .count { grid-column: 1 / -1; margin: 0; }
+  .facts { grid-template-columns: 1fr; gap: 2px; }
+  .facts dd { margin-bottom: 8px; }
+}
